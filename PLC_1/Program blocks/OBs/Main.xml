@@ -2,7 +2,7 @@
 <Document>
   <Engineering version="V16" />
   <DocumentInfo>
-    <Created>2026-04-10T07:33:44.3633309Z</Created>
+    <Created>2026-05-04T07:49:26.969487Z</Created>
     <ExportSetting>WithDefaults</ExportSetting>
     <InstalledProducts>
       <Product>
@@ -213,30 +213,46 @@
     <Access Scope="GlobalVariable" UId="21">
       <Symbol>
         <Component Name="DB_DateTime" />
-        <Component Name="stReadDataTime_PLC" />
+        <Component Name="isNewHour" />
       </Symbol>
     </Access>
     <Access Scope="GlobalVariable" UId="22">
       <Symbol>
         <Component Name="DB_DateTime" />
-        <Component Name="DateTime_PLC" />
+        <Component Name="isNewShift" />
       </Symbol>
     </Access>
-    <Part Name="RD_SYS_T" Version="1.0" UId="23">
-      <TemplateValue Name="date_type" Type="Type">Date_And_Time</TemplateValue>
-    </Part>
+    <Call UId="23">
+      <CallInfo Name="FB_Time_Trigger" BlockType="FB">
+        <Instance Scope="GlobalVariable" UId="24">
+          <Component Name="iDB_Time_Trigger" />
+        </Instance>
+        <Parameter Name="i_Shift_1_Start" Section="Input" Type="Int" />
+        <Parameter Name="i_Shift_2_Start" Section="Input" Type="Int" />
+        <Parameter Name="q_Trigger_Hour" Section="Output" Type="Bool" />
+        <Parameter Name="q_Trigger_Shift" Section="Output" Type="Bool" />
+      </CallInfo>
+    </Call>
   </Parts>
   <Wires>
-    <Wire UId="25">
-      <OpenCon UId="24" />
+    <Wire UId="28">
+      <OpenCon UId="25" />
       <NameCon UId="23" Name="en" />
     </Wire>
-    <Wire UId="26">
-      <NameCon UId="23" Name="RET_VAL" />
+    <Wire UId="29">
+      <OpenCon UId="26" />
+      <NameCon UId="23" Name="i_Shift_1_Start" />
+    </Wire>
+    <Wire UId="30">
+      <OpenCon UId="27" />
+      <NameCon UId="23" Name="i_Shift_2_Start" />
+    </Wire>
+    <Wire UId="31">
+      <NameCon UId="23" Name="q_Trigger_Hour" />
       <IdentCon UId="21" />
     </Wire>
-    <Wire UId="27">
-      <NameCon UId="23" Name="OUT" />
+    <Wire UId="32">
+      <NameCon UId="23" Name="q_Trigger_Shift" />
       <IdentCon UId="22" />
     </Wire>
   </Wires>
@@ -294,35 +310,14 @@
         <AttributeList>
           <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
   <Parts>
-    <Access Scope="GlobalVariable" UId="21">
-      <Symbol>
-        <Component Name="DB_DateTime" />
-        <Component Name="DateTime_PLC" />
-      </Symbol>
-    </Access>
-    <Access Scope="GlobalVariable" UId="22">
-      <Symbol>
-        <Component Name="DB_DateTime" />
-        <Component Name="Date_PLC" />
-      </Symbol>
-    </Access>
-    <Part Name="T_CONV" Version="1.2" UId="23">
-      <TemplateValue Name="src_type" Type="Type">Date_And_Time</TemplateValue>
-      <TemplateValue Name="dest_type" Type="Type">Date</TemplateValue>
-    </Part>
+    <Call UId="21">
+      <CallInfo Name="FC_Scale_Mng" BlockType="FC" />
+    </Call>
   </Parts>
   <Wires>
-    <Wire UId="25">
-      <OpenCon UId="24" />
-      <NameCon UId="23" Name="en" />
-    </Wire>
-    <Wire UId="26">
-      <IdentCon UId="21" />
-      <NameCon UId="23" Name="IN" />
-    </Wire>
-    <Wire UId="27">
-      <NameCon UId="23" Name="OUT" />
-      <IdentCon UId="22" />
+    <Wire UId="23">
+      <OpenCon UId="22" />
+      <NameCon UId="21" Name="en" />
     </Wire>
   </Wires>
 </FlgNet></NetworkSource>
@@ -334,7 +329,8 @@
               <MultilingualTextItem ID="19" CompositionName="Items">
                 <AttributeList>
                   <Culture>ru-RU</Culture>
-                  <Text />
+                  <Text>
+</Text>
                 </AttributeList>
               </MultilingualTextItem>
               <MultilingualTextItem ID="1A" CompositionName="Items">
@@ -379,35 +375,14 @@
         <AttributeList>
           <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
   <Parts>
-    <Access Scope="GlobalVariable" UId="21">
-      <Symbol>
-        <Component Name="DB_DateTime" />
-        <Component Name="DateTime_PLC" />
-      </Symbol>
-    </Access>
-    <Access Scope="GlobalVariable" UId="22">
-      <Symbol>
-        <Component Name="DB_DateTime" />
-        <Component Name="TimeOfDay_PLC" />
-      </Symbol>
-    </Access>
-    <Part Name="T_CONV" Version="1.2" UId="23">
-      <TemplateValue Name="src_type" Type="Type">Date_And_Time</TemplateValue>
-      <TemplateValue Name="dest_type" Type="Type">Time_Of_Day</TemplateValue>
-    </Part>
+    <Call UId="21">
+      <CallInfo Name="FC_Wh_TRN_Mng" BlockType="FC" />
+    </Call>
   </Parts>
   <Wires>
-    <Wire UId="25">
-      <OpenCon UId="24" />
-      <NameCon UId="23" Name="en" />
-    </Wire>
-    <Wire UId="26">
-      <IdentCon UId="21" />
-      <NameCon UId="23" Name="IN" />
-    </Wire>
-    <Wire UId="27">
-      <NameCon UId="23" Name="OUT" />
-      <IdentCon UId="22" />
+    <Wire UId="23">
+      <OpenCon UId="22" />
+      <NameCon UId="21" Name="en" />
     </Wire>
   </Wires>
 </FlgNet></NetworkSource>
@@ -465,7 +440,7 @@
           <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
   <Parts>
     <Call UId="21">
-      <CallInfo Name="FC_Scale_Mng" BlockType="FC" />
+      <CallInfo Name="FC_Wh_POL_Mng" BlockType="FC" />
     </Call>
   </Parts>
   <Wires>
@@ -483,8 +458,7 @@
               <MultilingualTextItem ID="2B" CompositionName="Items">
                 <AttributeList>
                   <Culture>ru-RU</Culture>
-                  <Text>
-</Text>
+                  <Text />
                 </AttributeList>
               </MultilingualTextItem>
               <MultilingualTextItem ID="2C" CompositionName="Items">
@@ -530,7 +504,7 @@
           <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
   <Parts>
     <Call UId="21">
-      <CallInfo Name="FC_Wh_TRN_Mng" BlockType="FC" />
+      <CallInfo Name="FC_Wh_BUL_Mng" BlockType="FC" />
     </Call>
   </Parts>
   <Wires>
@@ -594,7 +568,7 @@
           <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
   <Parts>
     <Call UId="21">
-      <CallInfo Name="FC_Wh_POL_Mng" BlockType="FC" />
+      <CallInfo Name="FC_Wh_MOL_Mng" BlockType="FC" />
     </Call>
   </Parts>
   <Wires>
@@ -658,7 +632,7 @@
           <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
   <Parts>
     <Call UId="21">
-      <CallInfo Name="FC_Wh_BUL_Mng" BlockType="FC" />
+      <CallInfo Name="FC_Calc_Whause" BlockType="FC" />
     </Call>
   </Parts>
   <Wires>
@@ -717,149 +691,21 @@
           </MultilingualText>
         </ObjectList>
       </SW.Blocks.CompileUnit>
-      <SW.Blocks.CompileUnit ID="4D" CompositionName="CompileUnits">
-        <AttributeList>
-          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
-  <Parts>
-    <Call UId="21">
-      <CallInfo Name="FC_Wh_MOL_Mng" BlockType="FC" />
-    </Call>
-  </Parts>
-  <Wires>
-    <Wire UId="23">
-      <OpenCon UId="22" />
-      <NameCon UId="21" Name="en" />
-    </Wire>
-  </Wires>
-</FlgNet></NetworkSource>
-          <ProgrammingLanguage>FBD</ProgrammingLanguage>
-        </AttributeList>
+      <MultilingualText ID="4D" CompositionName="Title">
         <ObjectList>
-          <MultilingualText ID="4E" CompositionName="Comment">
-            <ObjectList>
-              <MultilingualTextItem ID="4F" CompositionName="Items">
-                <AttributeList>
-                  <Culture>ru-RU</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="50" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="51" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-            </ObjectList>
-          </MultilingualText>
-          <MultilingualText ID="52" CompositionName="Title">
-            <ObjectList>
-              <MultilingualTextItem ID="53" CompositionName="Items">
-                <AttributeList>
-                  <Culture>ru-RU</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="54" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="55" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-            </ObjectList>
-          </MultilingualText>
-        </ObjectList>
-      </SW.Blocks.CompileUnit>
-      <SW.Blocks.CompileUnit ID="56" CompositionName="CompileUnits">
-        <AttributeList>
-          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
-  <Parts>
-    <Call UId="21">
-      <CallInfo Name="FC_Calc_Whause" BlockType="FC" />
-    </Call>
-  </Parts>
-  <Wires>
-    <Wire UId="23">
-      <OpenCon UId="22" />
-      <NameCon UId="21" Name="en" />
-    </Wire>
-  </Wires>
-</FlgNet></NetworkSource>
-          <ProgrammingLanguage>FBD</ProgrammingLanguage>
-        </AttributeList>
-        <ObjectList>
-          <MultilingualText ID="57" CompositionName="Comment">
-            <ObjectList>
-              <MultilingualTextItem ID="58" CompositionName="Items">
-                <AttributeList>
-                  <Culture>ru-RU</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="59" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="5A" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-            </ObjectList>
-          </MultilingualText>
-          <MultilingualText ID="5B" CompositionName="Title">
-            <ObjectList>
-              <MultilingualTextItem ID="5C" CompositionName="Items">
-                <AttributeList>
-                  <Culture>ru-RU</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="5D" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="5E" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-            </ObjectList>
-          </MultilingualText>
-        </ObjectList>
-      </SW.Blocks.CompileUnit>
-      <MultilingualText ID="5F" CompositionName="Title">
-        <ObjectList>
-          <MultilingualTextItem ID="60" CompositionName="Items">
+          <MultilingualTextItem ID="4E" CompositionName="Items">
             <AttributeList>
               <Culture>ru-RU</Culture>
               <Text>"Main Program Sweep (Cycle)"</Text>
             </AttributeList>
           </MultilingualTextItem>
-          <MultilingualTextItem ID="61" CompositionName="Items">
+          <MultilingualTextItem ID="4F" CompositionName="Items">
             <AttributeList>
               <Culture>en-IE</Culture>
               <Text>"Main Program Sweep (Cycle)"</Text>
             </AttributeList>
           </MultilingualTextItem>
-          <MultilingualTextItem ID="62" CompositionName="Items">
+          <MultilingualTextItem ID="50" CompositionName="Items">
             <AttributeList>
               <Culture>en-US</Culture>
               <Text>"Main Program Sweep (Cycle)"</Text>

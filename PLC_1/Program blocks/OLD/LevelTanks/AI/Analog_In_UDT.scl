@@ -151,7 +151,7 @@ BEGIN
 	// Згладжування сигналу . Масивне згладжування. Максимум 60 секунд
 	#Smoothing_Instance(IDW_Input_Value := #TmDW_Sensor_in_real,
 	                    IW_Time_Smoothing := #IUDT_Analog_In.IW_Time_Filter,
-	                    IB_Gen_In := "tag_1",
+	                    IB_Gen_In := "Clock_200ms",
 	                    IW_Gen_Value := 200,
 	                    QDW_Smoothing_Value => #StDW_Sensor_After_Filter);
 	
