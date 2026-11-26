@@ -5,8 +5,8 @@ VERSION : 0.1
          Disabled : Bool;
          SimActive : Bool;
          UseSqrt : Bool;
-         PreSqrtCut : Bool := false;
-         FinalClamp : Bool := true;   // ПО УМОЛЧАНИЮ: Взведен Bit 4 (Final Clamp)
+         PreSqrtCut : Bool := FALSE;
+         FinalClamp : Bool := TRUE;   // ПО УМОЛЧАНИЮ: Взведен Bit 4 (Final Clamp)
          Pad_Bit_5 : Bool;
          Pad_Bit_6 : Bool;
          Pad_Bit_7 : Bool;   // Выравнивание

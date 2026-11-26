@@ -22,48 +22,73 @@ VERSION : 1.2
       temp_rPI : Real;
       temp_rArea : Real;
       temp_rDensity : Real;
+      temp_MaxLevel : Real;
    END_VAR
 
 
 BEGIN
-	    // Константы и проверки безопасности
-	    #temp_rPI := 3.141593;
+	// Константы и проверки безопасности
+	#temp_rPI := 3.141593;
+	
+	// Плотность не может быть 0 (защита от деления)
+	IF #io_Geom.Density_tm3 < 0.001 THEN
+	    #temp_rDensity := 1.0;
+	ELSE
+	    #temp_rDensity := #io_Geom.Density_tm3;
+	END_IF;
+	
+	#temp_rArea := #temp_rPI * #io_Geom.Radius_m * #io_Geom.Radius_m;
+	
+	// 2. Основной расчет в зависимости от режима
+	IF #i_boIsSiwa THEN
+	    // --- РЕЖИМ ВЕСОВ (Вход в кг) ---
+	    // ВНИМАНИЕ: в этом режиме Height_Full_m трактуется как МАКС. ВЕС танка (т), а не высота
+	    #iq_Calc.Weight_t := #i_rValue / 1000.0;
+	    #iq_Calc.Volume_m3 := #iq_Calc.Weight_t / #temp_rDensity;
+	    #iq_Calc.Max_Volume_m3 := #io_Geom.Height_Full_m / #temp_rDensity; // из макс. веса
 	    
-	    // Плотность не может быть 0 (защита от деления)
-	    IF #io_Geom.Density_tm3 < 0.001 THEN
-	        #temp_rDensity := 1.0;
+	    IF #io_Geom.Height_Full_m > 0.001 THEN
+	        #iq_Calc.Level_Pct := (#iq_Calc.Weight_t / #io_Geom.Height_Full_m) * 100.0;
 	    ELSE
-	        #temp_rDensity := #io_Geom.Density_tm3;
+	        #iq_Calc.Level_Pct := 0.0;
 	    END_IF;
 	    
-	    // 1. Расчет площади основания (S = PI * R^2) и макс. объема
-	    #temp_rArea := #temp_rPI * #io_Geom.Radius_m * #io_Geom.Radius_m;
-	    #iq_Calc.Max_Volume_m3 := #temp_rArea * #io_Geom.Height_Full_m;
-	    
-	    // Проверка на корректность геометрии
-	    IF #iq_Calc.Max_Volume_m3 < 0.01 OR #io_Geom.Height_Full_m < 0.01 THEN
-	        RETURN; // Выходим, если танк "пустой" в настройках
-	    END_IF;
-	    
-	    // 2. Основной расчет в зависимости от режима
-	    IF #i_boIsSiwa THEN
-	        // --- РЕЖИМ ВЕСОВ (Вход в кг) ---
-	        #iq_Calc.Weight_t := #i_rValue / 1000.0;
-	        #iq_Calc.Volume_m3 := #iq_Calc.Weight_t / #temp_rDensity; // V(м3) = m(т) / rho(т/м3) 
-	        
-	        // Уровень вычисляем обратно из объема
+	    IF #temp_rArea > 0.001 THEN
 	        #iq_Calc.Level_m := #iq_Calc.Volume_m3 / #temp_rArea;
 	    ELSE
-	        // --- РЕЖИМ УРОВНЯ (Вход в м) ---
-	        #iq_Calc.Level_m := #i_rValue / #temp_rDensity + #io_Geom.Sensor_Offset_m;
-	        #iq_Calc.Volume_m3 := #iq_Calc.Level_m * #temp_rArea;
-	        
-	        // Вес вычисляем из объема
-	        #iq_Calc.Weight_t := #iq_Calc.Volume_m3 * #temp_rDensity; // m(т) = V(м3) * rho(т/м3)
+	        #iq_Calc.Level_m := 0.0;
 	    END_IF;
 	    
-	    // 3. Расчет процентов
-	    #iq_Calc.Level_Pct := (#iq_Calc.Level_m / #io_Geom.Height_Full_m) * 100.0;
+	ELSE
+	    // --- РЕЖИМ УРОВНЯ ---
+	    // Уровень вычисляем всегда (даже если нет никаких геометрических данных)
+	    #iq_Calc.Level_m := (#i_rValue / #temp_rDensity) + #io_Geom.Sensor_Offset_m;
+	    
+	    IF #io_Geom.Height_Full_m > 0.001 THEN
+	        #iq_Calc.Level_Pct := (#iq_Calc.Level_m / #io_Geom.Height_Full_m) * 100.0;
+	    ELSE
+	        #iq_Calc.Level_Pct := 0.0;
+	    END_IF;
+	    
+	    // ADDED: Объем и вес вычисляем только если есть геометрия дна (радиус)
+	    IF #temp_rArea > 0.001 THEN
+	        #iq_Calc.Max_Volume_m3 := #temp_rArea * #io_Geom.Height_Full_m;
+	        #iq_Calc.Volume_m3 := #iq_Calc.Level_m * #temp_rArea;
+	        #iq_Calc.Weight_t := #iq_Calc.Volume_m3 * #temp_rDensity;
+	    ELSE
+	        // Если радиуса нет, обнуляем только зависимые от него величины
+	        #iq_Calc.Max_Volume_m3 := 0.0;
+	        #iq_Calc.Volume_m3 := 0.0;
+	        #iq_Calc.Weight_t := 0.0;
+	    END_IF;
+	END_IF;
+	
+	// 3. Глобальный расчет процента заполнения (Volume_Pct)
+	// Если Max_Volume_m3 остался 0 (нет радиуса или макс. высоты/веса), безопасно запишется 0.0
+	IF #iq_Calc.Max_Volume_m3 > 0.001 THEN
 	    #iq_Calc.Volume_Pct := (#iq_Calc.Volume_m3 / #iq_Calc.Max_Volume_m3) * 100.0;
+	ELSE
+	    #iq_Calc.Volume_Pct := 0.0;
+	END_IF;
 END_FUNCTION
 

@@ -1,0 +1,90 @@
+﻿FUNCTION "FC_Scale_Cmd_Mng" : Void
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 1.6
+   VAR_INPUT 
+      i_boAnyInProgress : Bool;   // Флаг: Модуль занят
+      i_boFinishedOk : Bool;   // Аппаратный статус: Команда завершена успешно
+      i_boErr : Bool;   // Аппаратный статус: Ошибка выполнения
+   END_VAR
+
+   VAR_IN_OUT 
+      io_iCmdInput : Int;   // Регистр команды модуля Siwarex
+      io_boEnable : Bool;   // Триггер запуска аппаратной команды
+      io_stTask1 : "UDT_SIWA_Cmd";   // Слот 1 (Высокий приоритет, напр. HMI)
+      io_stTask2 : "UDT_SIWA_Cmd";   // Слот 2
+      io_stTask3 : "UDT_SIWA_Cmd";   // Слот 3 (Низкий приоритет, напр. DR30)
+   END_VAR
+
+
+BEGIN
+	// =========================================================
+	// 1. Безусловная очистка импульсных статусов — каждый цикл
+	//    Как в AWL: SET + R sTempCmd_x.boFinishedOk/Error
+	//    FC_Scale_HMI_Cmd вызывается ДО нас в FC_Scale_Mng —
+	//    значит читатель уже забрал статус в этом цикле.
+	// =========================================================
+	#io_stTask1.bo_FinishedOk := FALSE;
+	#io_stTask1.bo_FinishedError := FALSE;
+	
+	#io_stTask2.bo_FinishedOk := FALSE;
+	#io_stTask2.bo_FinishedError := FALSE;
+	
+	#io_stTask3.bo_FinishedOk := FALSE;
+	#io_stTask3.bo_FinishedError := FALSE;
+	
+	// =========================================================
+	// 2. Проверка завершения текущей задачи
+	//    SICS_DR сигнализирует через i_boFinishedOk / i_boErr
+	// =========================================================
+	IF #io_stTask1.bo_InProgress THEN
+	    IF #i_boFinishedOk OR #i_boErr THEN
+	        #io_stTask1.bo_FinishedOk := #i_boFinishedOk;
+	        #io_stTask1.bo_FinishedError := #i_boErr;
+	        #io_stTask1.bo_InProgress := FALSE;
+	        #io_boEnable := FALSE;
+	    END_IF;
+	    
+	ELSIF #io_stTask2.bo_InProgress THEN
+	    IF #i_boFinishedOk OR #i_boErr THEN
+	        #io_stTask2.bo_FinishedOk := #i_boFinishedOk;
+	        #io_stTask2.bo_FinishedError := #i_boErr;
+	        #io_stTask2.bo_InProgress := FALSE;
+	        #io_boEnable := FALSE;
+	    END_IF;
+	    
+	ELSIF #io_stTask3.bo_InProgress THEN
+	    IF #i_boFinishedOk OR #i_boErr THEN
+	        #io_stTask3.bo_FinishedOk := #i_boFinishedOk;
+	        #io_stTask3.bo_FinishedError := #i_boErr;
+	        #io_stTask3.bo_InProgress := FALSE;
+	        #io_boEnable := FALSE;
+	    END_IF;
+	
+	
+	// =========================================================
+	// 3. Запуск новой задачи из очереди (приоритет 1 → 2 → 3)
+	//    Условие: модуль свободен И триггер не активен
+	// =========================================================
+	ELSIF NOT (#i_boAnyInProgress OR #io_boEnable) THEN
+	    IF #io_stTask1.bo_Trigger THEN
+	        #io_iCmdInput := #io_stTask1.i_Code;
+	        #io_boEnable := TRUE;
+	        #io_stTask1.bo_InProgress := TRUE;
+	        #io_stTask1.bo_Trigger := FALSE;
+	        
+	    ELSIF #io_stTask2.bo_Trigger THEN
+	        #io_iCmdInput := #io_stTask2.i_Code;
+	        #io_boEnable := TRUE;
+	        #io_stTask2.bo_InProgress := TRUE;
+	        #io_stTask2.bo_Trigger := FALSE;
+	        
+	    ELSIF #io_stTask3.bo_Trigger THEN
+	        #io_iCmdInput := #io_stTask3.i_Code;
+	        #io_boEnable := TRUE;
+	        #io_stTask3.bo_InProgress := TRUE;
+	        #io_stTask3.bo_Trigger := FALSE;
+	    END_IF;
+	END_IF;
+	    
+END_FUNCTION
+

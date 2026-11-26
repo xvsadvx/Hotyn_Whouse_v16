@@ -1,5 +1,5 @@
 ﻿TYPE "UDT_AI_Alarm_Conf"
-VERSION : 0.2
+VERSION : 0.1
    STRUCT
       En_Alarm : Struct
          HiHi { S7_SetPoint := 'True'} : Bool;

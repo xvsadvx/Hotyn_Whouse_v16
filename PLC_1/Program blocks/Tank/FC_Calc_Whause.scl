@@ -3,114 +3,125 @@
 VERSION : 0.1
    VAR_TEMP 
       temp_i : Int;
+      temp_Result : "UDT_HMI_Whouse";
    END_VAR
 
 
 BEGIN
-	// ==============================================================================
-	// СКЛАД TRN (3 танка)
-	// ==============================================================================
-	
-	"DB_MAP".HMI_Whouse_TRN.Total_Volume_m3 := 0.0;
-	"DB_MAP".HMI_Whouse_TRN.Total_Weight_t := 0.0;
-	"DB_MAP".HMI_Whouse_TRN.Total_Ullage_pct := 0.0;
-	"DB_MAP".HMI_Whouse_TRN.Total_Ullage_m3 := 0.0;
-	"DB_MAP".HMI_Whouse_TRN.Tanks_In_Alarm := 0;
-	
-	FOR #temp_i := 1 TO "c_Count_TRN" DO
-	    "FC_Wh_Totals_Aggregation"(io_Tanks := "DB_Wh_TRN".Tank[#temp_i],
-	                               io_Whouse := "DB_MAP".HMI_Whouse_TRN);
-	END_FOR;
-	
-	IF ("DB_MAP".HMI_Whouse_TRN.Total_Volume_m3 + "DB_MAP".HMI_Whouse_TRN.Total_Ullage_m3) >= 0.001 THEN
-	    "DB_MAP".HMI_Whouse_TRN.Total_Ullage_pct :=
-	    "DB_MAP".HMI_Whouse_TRN.Total_Ullage_m3 / ("DB_MAP".HMI_Whouse_TRN.Total_Volume_m3 + "DB_MAP".HMI_Whouse_TRN.Total_Ullage_m3) * 100.0;
-	END_IF;
-	
-	"DB_MAP".HMI_Whouse_TRN.Status_Word.Global_Alarm := ("DB_MAP".HMI_Whouse_TRN.Tanks_In_Alarm > 0);
-	
-	// Сброс глобальной кнопки после прохода цикла
-	IF "DB_MAP".HMI_Whouse_TRN.Cmd_Word.Reset_All THEN
-	    "DB_MAP".HMI_Whouse_TRN.Cmd_Word.Reset_All := FALSE;
-	END_IF;
-	
-	// ==============================================================================
-	// СКЛАД POL (10 танков)
-	// ==============================================================================
-	"DB_MAP".HMI_Whouse_POL.Total_Volume_m3 := 0.0;
-	"DB_MAP".HMI_Whouse_POL.Total_Weight_t := 0.0;
-	"DB_MAP".HMI_Whouse_POL.Total_Ullage_pct := 0.0;
-	"DB_MAP".HMI_Whouse_POL.Total_Ullage_m3 := 0.0;
-	"DB_MAP".HMI_Whouse_POL.Tanks_In_Alarm := 0;
-	
-	FOR #temp_i := 1 TO "c_Count_POL" DO
-	    "FC_Wh_Totals_Aggregation"(io_Tanks := "DB_Wh_POL".Tank[#temp_i],
-	                               io_Whouse := "DB_MAP".HMI_Whouse_POL);
-	END_FOR;
-	
-	IF ("DB_MAP".HMI_Whouse_POL.Total_Volume_m3 + "DB_MAP".HMI_Whouse_POL.Total_Ullage_m3) >= 0.001 THEN
-	    "DB_MAP".HMI_Whouse_POL.Total_Ullage_pct :=
-	    "DB_MAP".HMI_Whouse_POL.Total_Ullage_m3 / ("DB_MAP".HMI_Whouse_POL.Total_Volume_m3 + "DB_MAP".HMI_Whouse_POL.Total_Ullage_m3) * 100.0;
-	END_IF;
-	"DB_MAP".HMI_Whouse_POL.Status_Word.Global_Alarm := ("DB_MAP".HMI_Whouse_POL.Tanks_In_Alarm > 0);
-	
-	// Сброс глобальной кнопки после прохода цикла
-	IF "DB_MAP".HMI_Whouse_POL.Cmd_Word.Reset_All THEN
-	    "DB_MAP".HMI_Whouse_POL.Cmd_Word.Reset_All := FALSE;
-	END_IF;
-	
-	// ==============================================================================
-	// СКЛАД BUL (4 танка)
-	// ==============================================================================
-	"DB_MAP".HMI_Whouse_BUL.Total_Volume_m3 := 0.0;
-	"DB_MAP".HMI_Whouse_BUL.Total_Weight_t := 0.0;
-	"DB_MAP".HMI_Whouse_BUL.Total_Ullage_pct := 0.0;
-	"DB_MAP".HMI_Whouse_BUL.Total_Ullage_m3 := 0.0;
-	"DB_MAP".HMI_Whouse_BUL.Tanks_In_Alarm := 0;
-	
-	FOR #temp_i := 1 TO "c_Count_BUL" DO
-	    "FC_Wh_Totals_Aggregation"(io_Tanks := "DB_Wh_BUL".Tank[#temp_i],
-	                               io_Whouse := "DB_MAP".HMI_Whouse_BUL);
-	END_FOR;
-	
-	IF ("DB_MAP".HMI_Whouse_BUL.Total_Volume_m3 + "DB_MAP".HMI_Whouse_BUL.Total_Ullage_m3) >= 0.001 THEN
-	    "DB_MAP".HMI_Whouse_BUL.Total_Ullage_pct :=
-	    "DB_MAP".HMI_Whouse_BUL.Total_Ullage_m3 / ("DB_MAP".HMI_Whouse_BUL.Total_Volume_m3 + "DB_MAP".HMI_Whouse_BUL.Total_Ullage_m3) * 100.0;
-	END_IF;
-	
-	"DB_MAP".HMI_Whouse_BUL.Status_Word.Global_Alarm := ("DB_MAP".HMI_Whouse_BUL.Tanks_In_Alarm > 0);
-	
-	// Сброс глобальной кнопки после прохода цикла
-	IF "DB_MAP".HMI_Whouse_BUL.Cmd_Word.Reset_All THEN
-	    "DB_MAP".HMI_Whouse_BUL.Cmd_Word.Reset_All := FALSE;
-	END_IF;
-	
-	// ==============================================================================
-	// СКЛАД MOL (12 танков)
-	// ==============================================================================
-	"DB_MAP".HMI_Whouse_MOL.Total_Volume_m3 := 0.0;
-	"DB_MAP".HMI_Whouse_MOL.Total_Weight_t := 0.0;
-	"DB_MAP".HMI_Whouse_MOL.Total_Ullage_pct := 0.0;
-	"DB_MAP".HMI_Whouse_MOL.Total_Ullage_m3 := 0.0;
-	"DB_MAP".HMI_Whouse_MOL.Tanks_In_Alarm := 0;
-	
-	FOR #temp_i := 1 TO "c_Count_MOL" DO
-	    "FC_Wh_Totals_Aggregation"(io_Tanks := "DB_Wh_MOL".Tank[#temp_i],
-	                               io_Whouse := "DB_MAP".HMI_Whouse_MOL);
-	END_FOR;
-	
-	IF ("DB_MAP".HMI_Whouse_MOL.Total_Volume_m3 + "DB_MAP".HMI_Whouse_MOL.Total_Ullage_m3) >= 0.001 THEN
-	    "DB_MAP".HMI_Whouse_MOL.Total_Ullage_pct :=
-	    "DB_MAP".HMI_Whouse_MOL.Total_Ullage_m3 / ("DB_MAP".HMI_Whouse_MOL.Total_Volume_m3 + "DB_MAP".HMI_Whouse_MOL.Total_Ullage_m3) * 100.0;
-	END_IF;
-	
-	"DB_MAP".HMI_Whouse_MOL.Status_Word.Global_Alarm := ("DB_MAP".HMI_Whouse_MOL.Tanks_In_Alarm > 0);
-	
-	// Сброс глобальной кнопки после прохода цикла
-	IF "DB_MAP".HMI_Whouse_MOL.Cmd_Word.Reset_All THEN
-	    "DB_MAP".HMI_Whouse_MOL.Cmd_Word.Reset_All := FALSE;
-	END_IF;
-	
-	
+	    // ==============================================================================
+	    // СКЛАД TRN (3 танка)
+	    // ==============================================================================
+	    #temp_Result := "DB_MAP".HMI_Whouse_TRN;   // Сохраняем Cmd_Word и прочие поля
+	    #temp_Result.Total_Volume_m3 := 0.0;
+	    #temp_Result.Total_Weight_t := 0.0;
+	    #temp_Result.Total_Ullage_pct := 0.0;
+	    #temp_Result.Total_Ullage_m3 := 0.0;
+	    #temp_Result.Tanks_In_Alarm := 0;
+	    
+	    FOR #temp_i := 1 TO "c_Count_TRN" - 1 DO   // Без Випарки
+	        "FC_Wh_Totals_Aggregation"(io_Tanks := "DB_Wh_TRN".Tank[#temp_i],
+	                                   io_Whouse := #temp_Result);
+	    END_FOR;
+	    
+	    IF (#temp_Result.Total_Volume_m3 + #temp_Result.Total_Ullage_m3) >= 0.001 THEN
+	        #temp_Result.Total_Ullage_pct :=
+	        #temp_Result.Total_Ullage_m3 /
+	        (#temp_Result.Total_Volume_m3 + #temp_Result.Total_Ullage_m3) * 100.0;
+	    END_IF;
+	    
+	    #temp_Result.Status_Word.Global_Alarm := (#temp_Result.Tanks_In_Alarm > 0);
+	    
+	    IF #temp_Result.Cmd_Word.Reset_All THEN
+	        #temp_Result.Cmd_Word.Reset_All := FALSE;
+	    END_IF;
+	    
+	    "DB_MAP".HMI_Whouse_TRN := #temp_Result;   // Атомарная запись
+	    
+	    // ==============================================================================
+	    // СКЛАД POL (10 танков)
+	    // ==============================================================================
+	    #temp_Result := "DB_MAP".HMI_Whouse_POL;
+	    #temp_Result.Total_Volume_m3 := 0.0;
+	    #temp_Result.Total_Weight_t := 0.0;
+	    #temp_Result.Total_Ullage_pct := 0.0;
+	    #temp_Result.Total_Ullage_m3 := 0.0;
+	    #temp_Result.Tanks_In_Alarm := 0;
+	    
+	    FOR #temp_i := 1 TO "c_Count_POL" DO
+	        "FC_Wh_Totals_Aggregation"(io_Tanks := "DB_Wh_POL".Tank[#temp_i],
+	                                   io_Whouse := #temp_Result);
+	    END_FOR;
+	    
+	    IF (#temp_Result.Total_Volume_m3 + #temp_Result.Total_Ullage_m3) >= 0.001 THEN
+	        #temp_Result.Total_Ullage_pct :=
+	        #temp_Result.Total_Ullage_m3 /
+	        (#temp_Result.Total_Volume_m3 + #temp_Result.Total_Ullage_m3) * 100.0;
+	    END_IF;
+	    
+	    #temp_Result.Status_Word.Global_Alarm := (#temp_Result.Tanks_In_Alarm > 0);
+	    
+	    IF #temp_Result.Cmd_Word.Reset_All THEN
+	        #temp_Result.Cmd_Word.Reset_All := FALSE;
+	    END_IF;
+	    
+	    "DB_MAP".HMI_Whouse_POL := #temp_Result;   // Атомарная запись
+	    
+	    // ==============================================================================
+	    // СКЛАД BUL (4 танка)
+	    // ==============================================================================
+	    #temp_Result := "DB_MAP".HMI_Whouse_BUL;
+	    #temp_Result.Total_Volume_m3 := 0.0;
+	    #temp_Result.Total_Weight_t := 0.0;
+	    #temp_Result.Total_Ullage_pct := 0.0;
+	    #temp_Result.Total_Ullage_m3 := 0.0;
+	    #temp_Result.Tanks_In_Alarm := 0;
+	    
+	    FOR #temp_i := 1 TO "c_Count_BUL" DO
+	        "FC_Wh_Totals_Aggregation"(io_Tanks := "DB_Wh_BUL".Tank[#temp_i],
+	                                   io_Whouse := #temp_Result);
+	    END_FOR;
+	    
+	    IF (#temp_Result.Total_Volume_m3 + #temp_Result.Total_Ullage_m3) >= 0.001 THEN
+	        #temp_Result.Total_Ullage_pct :=
+	        #temp_Result.Total_Ullage_m3 /
+	        (#temp_Result.Total_Volume_m3 + #temp_Result.Total_Ullage_m3) * 100.0;
+	    END_IF;
+	    
+	    #temp_Result.Status_Word.Global_Alarm := (#temp_Result.Tanks_In_Alarm > 0);
+	    
+	    IF #temp_Result.Cmd_Word.Reset_All THEN
+	        #temp_Result.Cmd_Word.Reset_All := FALSE;
+	    END_IF;
+	    
+	    "DB_MAP".HMI_Whouse_BUL := #temp_Result;   // Атомарная запись
+	    
+	    // ==============================================================================
+	    // СКЛАД MOL (12 танков)
+	    // ==============================================================================
+	    #temp_Result := "DB_MAP".HMI_Whouse_MOL;
+	    #temp_Result.Total_Volume_m3 := 0.0;
+	    #temp_Result.Total_Weight_t := 0.0;
+	    #temp_Result.Total_Ullage_pct := 0.0;
+	    #temp_Result.Total_Ullage_m3 := 0.0;
+	    #temp_Result.Tanks_In_Alarm := 0;
+	    
+	    FOR #temp_i := 1 TO "c_Count_MOL" DO
+	        "FC_Wh_Totals_Aggregation"(io_Tanks := "DB_Wh_MOL".Tank[#temp_i],
+	                                   io_Whouse := #temp_Result);
+	    END_FOR;
+	    
+	    IF (#temp_Result.Total_Volume_m3 + #temp_Result.Total_Ullage_m3) >= 0.001 THEN
+	        #temp_Result.Total_Ullage_pct :=
+	        #temp_Result.Total_Ullage_m3 /
+	        (#temp_Result.Total_Volume_m3 + #temp_Result.Total_Ullage_m3) * 100.0;
+	    END_IF;
+	    
+	    #temp_Result.Status_Word.Global_Alarm := (#temp_Result.Tanks_In_Alarm > 0);
+	    
+	    IF #temp_Result.Cmd_Word.Reset_All THEN
+	        #temp_Result.Cmd_Word.Reset_All := FALSE;
+	    END_IF;
+	    
+	    "DB_MAP".HMI_Whouse_MOL := #temp_Result;   // Атомарная запись
 END_FUNCTION
 

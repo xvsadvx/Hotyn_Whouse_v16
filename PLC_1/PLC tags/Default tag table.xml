@@ -2,7 +2,7 @@
 <Document>
   <Engineering version="V16" />
   <DocumentInfo>
-    <Created>2026-05-04T11:07:34.5035754Z</Created>
+    <Created>2026-06-17T09:58:26.7290396Z</Created>
     <ExportSetting>WithDefaults</ExportSetting>
     <InstalledProducts>
       <Product>
@@ -22,11 +22,15 @@
         <DisplayVersion>V16</DisplayVersion>
       </Product>
       <OptionPackage>
+        <DisplayName>SIMATIC Energy Suite</DisplayName>
+        <DisplayVersion>V16</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
         <DisplayName>STEP 7 Safety</DisplayName>
         <DisplayVersion>V16</DisplayVersion>
       </OptionPackage>
       <Product>
-        <DisplayName>WinCC Advanced</DisplayName>
+        <DisplayName>WinCC Professional</DisplayName>
         <DisplayVersion>V16</DisplayVersion>
       </Product>
     </InstalledProducts>
@@ -60,40 +64,28 @@
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
-              <MultilingualTextItem ID="5" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
             </ObjectList>
           </MultilingualText>
         </ObjectList>
       </SW.Tags.PlcTag>
-      <SW.Tags.PlcUserConstant ID="6" CompositionName="UserConstants">
+      <SW.Tags.PlcUserConstant ID="5" CompositionName="UserConstants">
         <AttributeList>
           <DataTypeName>Int</DataTypeName>
           <Name>C_HW_MAX</Name>
           <Value>27648</Value>
         </AttributeList>
         <ObjectList>
-          <MultilingualText ID="7" CompositionName="Comment">
+          <MultilingualText ID="6" CompositionName="Comment">
             <ObjectList>
-              <MultilingualTextItem ID="8" CompositionName="Items">
+              <MultilingualTextItem ID="7" CompositionName="Items">
                 <AttributeList>
                   <Culture>ru-RU</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
-              <MultilingualTextItem ID="9" CompositionName="Items">
+              <MultilingualTextItem ID="8" CompositionName="Items">
                 <AttributeList>
                   <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="A" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
@@ -101,30 +93,24 @@
           </MultilingualText>
         </ObjectList>
       </SW.Tags.PlcUserConstant>
-      <SW.Tags.PlcUserConstant ID="B" CompositionName="UserConstants">
+      <SW.Tags.PlcUserConstant ID="9" CompositionName="UserConstants">
         <AttributeList>
           <DataTypeName>Int</DataTypeName>
           <Name>C_HW_MIN</Name>
           <Value>0</Value>
         </AttributeList>
         <ObjectList>
-          <MultilingualText ID="C" CompositionName="Comment">
+          <MultilingualText ID="A" CompositionName="Comment">
             <ObjectList>
-              <MultilingualTextItem ID="D" CompositionName="Items">
+              <MultilingualTextItem ID="B" CompositionName="Items">
                 <AttributeList>
                   <Culture>ru-RU</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
-              <MultilingualTextItem ID="E" CompositionName="Items">
+              <MultilingualTextItem ID="C" CompositionName="Items">
                 <AttributeList>
                   <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="F" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
@@ -132,30 +118,49 @@
           </MultilingualText>
         </ObjectList>
       </SW.Tags.PlcUserConstant>
-      <SW.Tags.PlcUserConstant ID="10" CompositionName="UserConstants">
+      <SW.Tags.PlcUserConstant ID="D" CompositionName="UserConstants">
         <AttributeList>
           <DataTypeName>Real</DataTypeName>
           <Name>C_DIAG_OVER</Name>
           <Value>1.1759</Value>
         </AttributeList>
         <ObjectList>
-          <MultilingualText ID="11" CompositionName="Comment">
+          <MultilingualText ID="E" CompositionName="Comment">
             <ObjectList>
-              <MultilingualTextItem ID="12" CompositionName="Items">
+              <MultilingualTextItem ID="F" CompositionName="Items">
                 <AttributeList>
                   <Culture>ru-RU</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
-              <MultilingualTextItem ID="13" CompositionName="Items">
+              <MultilingualTextItem ID="10" CompositionName="Items">
                 <AttributeList>
                   <Culture>en-IE</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Tags.PlcUserConstant>
+      <SW.Tags.PlcUserConstant ID="11" CompositionName="UserConstants">
+        <AttributeList>
+          <DataTypeName>Real</DataTypeName>
+          <Name>C_DIAG_UNDER</Name>
+          <Value>-0.1759</Value>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="12" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="13" CompositionName="Items">
+                <AttributeList>
+                  <Culture>ru-RU</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
               <MultilingualTextItem ID="14" CompositionName="Items">
                 <AttributeList>
-                  <Culture>en-US</Culture>
+                  <Culture>en-IE</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
@@ -165,9 +170,9 @@
       </SW.Tags.PlcUserConstant>
       <SW.Tags.PlcUserConstant ID="15" CompositionName="UserConstants">
         <AttributeList>
-          <DataTypeName>Real</DataTypeName>
-          <Name>C_DIAG_UNDER</Name>
-          <Value>-0.1759</Value>
+          <DataTypeName>Int</DataTypeName>
+          <Name>c_Count_BUL</Name>
+          <Value>4</Value>
         </AttributeList>
         <ObjectList>
           <MultilingualText ID="16" CompositionName="Comment">
@@ -184,71 +189,28 @@
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
-              <MultilingualTextItem ID="19" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
             </ObjectList>
           </MultilingualText>
         </ObjectList>
       </SW.Tags.PlcUserConstant>
-      <SW.Tags.PlcUserConstant ID="1A" CompositionName="UserConstants">
-        <AttributeList>
-          <DataTypeName>Int</DataTypeName>
-          <Name>c_Count_BUL</Name>
-          <Value>4</Value>
-        </AttributeList>
-        <ObjectList>
-          <MultilingualText ID="1B" CompositionName="Comment">
-            <ObjectList>
-              <MultilingualTextItem ID="1C" CompositionName="Items">
-                <AttributeList>
-                  <Culture>ru-RU</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="1D" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="1E" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-            </ObjectList>
-          </MultilingualText>
-        </ObjectList>
-      </SW.Tags.PlcUserConstant>
-      <SW.Tags.PlcUserConstant ID="1F" CompositionName="UserConstants">
+      <SW.Tags.PlcUserConstant ID="19" CompositionName="UserConstants">
         <AttributeList>
           <DataTypeName>Int</DataTypeName>
           <Name>c_Count_MOL</Name>
           <Value>12</Value>
         </AttributeList>
         <ObjectList>
-          <MultilingualText ID="20" CompositionName="Comment">
+          <MultilingualText ID="1A" CompositionName="Comment">
             <ObjectList>
-              <MultilingualTextItem ID="21" CompositionName="Items">
+              <MultilingualTextItem ID="1B" CompositionName="Items">
                 <AttributeList>
                   <Culture>ru-RU</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
-              <MultilingualTextItem ID="22" CompositionName="Items">
+              <MultilingualTextItem ID="1C" CompositionName="Items">
                 <AttributeList>
                   <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="23" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
@@ -256,30 +218,24 @@
           </MultilingualText>
         </ObjectList>
       </SW.Tags.PlcUserConstant>
-      <SW.Tags.PlcUserConstant ID="24" CompositionName="UserConstants">
+      <SW.Tags.PlcUserConstant ID="1D" CompositionName="UserConstants">
         <AttributeList>
           <DataTypeName>Int</DataTypeName>
           <Name>c_Count_POL</Name>
           <Value>10</Value>
         </AttributeList>
         <ObjectList>
-          <MultilingualText ID="25" CompositionName="Comment">
+          <MultilingualText ID="1E" CompositionName="Comment">
             <ObjectList>
-              <MultilingualTextItem ID="26" CompositionName="Items">
+              <MultilingualTextItem ID="1F" CompositionName="Items">
                 <AttributeList>
                   <Culture>ru-RU</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
-              <MultilingualTextItem ID="27" CompositionName="Items">
+              <MultilingualTextItem ID="20" CompositionName="Items">
                 <AttributeList>
                   <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="28" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
@@ -287,30 +243,24 @@
           </MultilingualText>
         </ObjectList>
       </SW.Tags.PlcUserConstant>
-      <SW.Tags.PlcUserConstant ID="29" CompositionName="UserConstants">
+      <SW.Tags.PlcUserConstant ID="21" CompositionName="UserConstants">
         <AttributeList>
           <DataTypeName>Int</DataTypeName>
           <Name>c_Count_TRN</Name>
           <Value>3</Value>
         </AttributeList>
         <ObjectList>
-          <MultilingualText ID="2A" CompositionName="Comment">
+          <MultilingualText ID="22" CompositionName="Comment">
             <ObjectList>
-              <MultilingualTextItem ID="2B" CompositionName="Items">
+              <MultilingualTextItem ID="23" CompositionName="Items">
                 <AttributeList>
                   <Culture>ru-RU</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>
-              <MultilingualTextItem ID="2C" CompositionName="Items">
+              <MultilingualTextItem ID="24" CompositionName="Items">
                 <AttributeList>
                   <Culture>en-IE</Culture>
-                  <Text />
-                </AttributeList>
-              </MultilingualTextItem>
-              <MultilingualTextItem ID="2D" CompositionName="Items">
-                <AttributeList>
-                  <Culture>en-US</Culture>
                   <Text />
                 </AttributeList>
               </MultilingualTextItem>

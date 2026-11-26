@@ -1,0 +1,60 @@
+﻿FUNCTION "FC_Scale_HMI_Cmd" : Void
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 1.2
+   VAR_INPUT 
+      i_boIsStable : Bool;   // Статус модуля: Весы стабильны (Standstill)
+      i_boIsTared : Bool;   // Статус модуля: Весы затарированы
+   END_VAR
+
+   VAR_IN_OUT 
+      io_Siwarex : "UDT_Siwarex_Core";
+      io_stCmdSlot : "UDT_SIWA_Cmd";   // Слот задачи для передачи в менеджер (напр. sTask2)
+   END_VAR
+
+
+BEGIN
+	IF #io_Siwarex.Cmd.ResetError THEN
+	    #io_Siwarex.Status.Cmd_Fault := FALSE;
+	    #io_Siwarex.Status.Fault_FB := FALSE;
+	    #io_Siwarex.Status.Fault_HW := FALSE;
+	    #io_Siwarex.Err_Cmd := 0;
+	    #io_Siwarex.Err_FB := 0;
+	    #io_Siwarex.Err_HW := 0;
+	ELSIF #io_Siwarex.Status.Cmd_Fault THEN
+	    ;
+	// =========================================================
+	// 1. Обнуление (Код 21)
+	// =========================================================
+	ELSIF #io_Siwarex.Cmd.Zero THEN
+	    IF #i_boIsStable AND NOT #io_stCmdSlot.bo_InProgress THEN
+	        #io_stCmdSlot.i_Code := 21;
+	        #io_stCmdSlot.bo_Trigger := TRUE;
+	    END_IF;
+	    
+	// =========================================================
+	// 2. Тарирование (Код 22)
+	// Защита от двойной тары (NOT i_boIsTared)
+	// =========================================================
+	ELSIF #io_Siwarex.Cmd.Tare THEN
+	    IF #i_boIsStable AND NOT #i_boIsTared AND NOT #io_stCmdSlot.bo_InProgress THEN
+	        #io_stCmdSlot.i_Code := 22;
+	        #io_stCmdSlot.bo_Trigger := TRUE;
+	    END_IF;
+	    
+	// =========================================================
+	// 3. Удаление тары (Код 24)
+	// =========================================================
+	ELSIF #io_Siwarex.Cmd.DeleteTare THEN
+	    IF #i_boIsTared AND NOT #io_stCmdSlot.bo_InProgress THEN
+	        #io_stCmdSlot.i_Code := 24;
+	        #io_stCmdSlot.bo_Trigger := TRUE;
+	    END_IF;
+	END_IF;
+	
+	#io_Siwarex.Cmd.Zero := FALSE;
+	#io_Siwarex.Cmd.Tare := FALSE;
+	#io_Siwarex.Cmd.DeleteTare := FALSE;
+	#io_Siwarex.Cmd.ResetError := FALSE;
+	
+END_FUNCTION
+

@@ -2,11 +2,13 @@
 VERSION : 0.1
 // Результаты технологических расчетов
    STRUCT
-      Level_m : Real;      // Текущий уровень (м)
-      Level_Pct : Real;    // Текущий уровень (0.0 - 100.0 %)
-      Volume_m3 : Real;    // Текущий объем (м3)
-      Max_Volume_m3 : Real; // Максимальный расчетный объем (м3)
+      Level_m : Real;   // Текущий уровень (м)
+      Level_Pct : Real;   // Текущий уровень (0.0 - 100.0 %)
+      Volume_m3 : Real;   // Текущий объем (м3)
+      Max_Volume_m3 : Real;   // Максимальный расчетный объем (м3)
       Volume_Pct : Real;   // Текущий объем (%)
-      Weight_t : Real;     // Текущий вес (т)
+      Weight_t : Real;   // Текущий вес (т)
    END_STRUCT;
+
 END_TYPE
+

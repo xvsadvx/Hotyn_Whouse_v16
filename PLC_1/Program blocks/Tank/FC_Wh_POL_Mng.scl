@@ -11,54 +11,54 @@ BEGIN
 	// Склад: Польский (POL) — 10 танков
 	// ---------------------------------------------------------------
 	
-	"iDB_POL_Tank_Log_1"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_1,
+	"iDB_POL_Tank_Log_1"(i_iRaw_AI := "i_AI_Lvl_POL_1_raw",
 	                     i_rRaw_Siwa := 0.0,
-	                     i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_1,
+	                     i_boRaw_DI := "i_DI_Lvl_POL_1",
 	                     io_Tank := "DB_Wh_POL".Tank[1]);
 	
-	"iDB_POL_Tank_Log_2"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_2,
+	"iDB_POL_Tank_Log_2"(i_iRaw_AI := "i_AI_Lvl_POL_2_raw",
 	                     i_rRaw_Siwa := 0.0,
-	                     i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_2,
+	                     i_boRaw_DI := "i_DI_Lvl_POL_2",
 	                     io_Tank := "DB_Wh_POL".Tank[2]);
 	
-	"iDB_POL_Tank_Log_3"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_3,
+	"iDB_POL_Tank_Log_3"(i_iRaw_AI := "i_AI_Lvl_POL_3_raw",
 	                     i_rRaw_Siwa := 0.0,
-	                     i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_3,
+	                     i_boRaw_DI := "i_DI_Lvl_POL_3",
 	                     io_Tank := "DB_Wh_POL".Tank[3]);
 	
-	"iDB_POL_Tank_Log_4"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_4,
+	"iDB_POL_Tank_Log_4"(i_iRaw_AI := "i_AI_Lvl_POL_4_raw",
 	                     i_rRaw_Siwa := 0.0,
-	                     i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_4,
+	                     i_boRaw_DI := "i_DI_Lvl_POL_4",
 	                     io_Tank := "DB_Wh_POL".Tank[4]);
 	
-	"iDB_POL_Tank_Log_5"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_5,
+	"iDB_POL_Tank_Log_5"(i_iRaw_AI := "i_AI_Lvl_POL_5_raw",
 	                     i_rRaw_Siwa := 0.0,
-	                     i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_5,
+	                     i_boRaw_DI := "i_DI_Lvl_POL_5",
 	                     io_Tank := "DB_Wh_POL".Tank[5]);
 	
-	"iDB_POL_Tank_Log_6"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_6,
+	"iDB_POL_Tank_Log_6"(i_iRaw_AI := "i_AI_Lvl_POL_6_raw",
 	                     i_rRaw_Siwa := 0.0,
-	                     i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_6,
+	                     i_boRaw_DI := "i_DI_Lvl_POL_6",
 	                     io_Tank := "DB_Wh_POL".Tank[6]);
 	
-	"iDB_POL_Tank_Log_7"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_7,
+	"iDB_POL_Tank_Log_7"(i_iRaw_AI := "i_AI_Lvl_POL_7_raw",
 	                     i_rRaw_Siwa := 0.0,
-	                     i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_7,
+	                     i_boRaw_DI := "i_DI_Lvl_POL_7",
 	                     io_Tank := "DB_Wh_POL".Tank[7]);
 	
-	"iDB_POL_Tank_Log_8"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_8,
+	"iDB_POL_Tank_Log_8"(i_iRaw_AI := "i_AI_Lvl_POL_8_raw",
 	                     i_rRaw_Siwa := 0.0,
-	                     i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_8,
+	                     i_boRaw_DI := "i_DI_Lvl_POL_8",
 	                     io_Tank := "DB_Wh_POL".Tank[8]);
 	
-	"iDB_POL_Tank_Log_9"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_9,
+	"iDB_POL_Tank_Log_9"(i_iRaw_AI := "i_AI_Lvl_POL_9_raw",
 	                     i_rRaw_Siwa := 0.0,
-	                     i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_9,
+	                     i_boRaw_DI := "i_DI_Lvl_POL_9",
 	                     io_Tank := "DB_Wh_POL".Tank[9]);
 	
-	"iDB_POL_Tank_Log_10"(i_iRaw_AI := "DB_IO_MAP".AI_POL_Tank_10,
+	"iDB_POL_Tank_Log_10"(i_iRaw_AI := "i_AI_Lvl_POL_10_raw",
 	                      i_rRaw_Siwa := 0.0,
-	                      i_boRaw_DI := "DB_IO_MAP".DI_POL_Tank_10,
+	                      i_boRaw_DI := "i_DI_Lvl_POL_10",
 	                      io_Tank := "DB_Wh_POL".Tank[10]);
 	
 	// HMI маппинг

@@ -9,8 +9,6 @@ VERSION : 0.1
 
 
 BEGIN
-   Write_Index := 0;
-   Read_Index := 0;
 
 END_DATA_BLOCK
 
